@@ -8,15 +8,18 @@
 class MassimoAlpha < Formula
   desc "Server for eQ-3 MAX! Cube heating systems: API, web UI, the Cube proxy"
   homepage "https://github.com/metaworx/massimo"
-  url "https://github.com/metaworx/massimo/archive/refs/tags/v0.16.0-alpha.1.tar.gz"
-  sha256 "323cf3c8141e50c60e305d121cfed25093dc36beb5d5e43af5a9a4d4c27f1e39"
-  version "0.16.0-alpha.1"
+  url "https://github.com/metaworx/massimo/archive/refs/tags/v0.17.0-alpha.1.tar.gz"
+  sha256 "178b04fe96a4065e74ec3c1c468ffd92c416b4b06239a274ba3c030489959374"
+  version "0.17.0-alpha.1"
   license "AGPL-3.0-or-later"
   head "https://github.com/metaworx/massimo.git", branch: "main"
 
   depends_on "go" => :build
 
   def install
+    # The web UI's parts first (make ui), which the server embeds and git
+    # does not keep; a release from before them has no tools/uibundle.
+    system "go", "-C", "tools/uibundle", "run", "." if (buildpath/"tools/uibundle").exist?
     system "go", "build", *std_go_args(output: bin/"massimo", ldflags: "-s -w -X main.version=v#{version} -X main.flavour=alpha"), "./cmd/massimo"
     # The marker internal/install.Packaged reads: brew owns this binary, so
     # massimo update leaves the install to it, and the web UI's Update
