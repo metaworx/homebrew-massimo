@@ -8,9 +8,9 @@
 class MassimoAlpha < Formula
   desc "Server for eQ-3 MAX! Cube heating systems: API, web UI, the Cube proxy"
   homepage "https://github.com/metaworx/massimo"
-  url "https://github.com/metaworx/massimo/archive/refs/tags/v0.20.0-alpha.2.tar.gz"
-  sha256 "4f489307d7eb5eeca240fb1a23f6548cf4cce76c17a6dcfd1109c39602d42409"
-  version "0.20.0-alpha.2"
+  url "https://github.com/metaworx/massimo/archive/refs/tags/v0.21.0-alpha.1.tar.gz"
+  sha256 "84b6efc108035bd9fbc7260f2fadfd98ef9de0a18b3cf3e2cb14fb417e39b192"
+  version "0.21.0-alpha.1"
   license "AGPL-3.0-or-later"
   head "https://github.com/metaworx/massimo.git", branch: "main"
 
@@ -81,7 +81,8 @@ class MassimoAlpha < Formula
       at once, or before the start with
         massimo -data #{var}/massimo user add <name> -role owner
       The Cubes are added in the web UI too, under System settings, Cubes;
-      the settings file takes the rest (README.md, "Cube variables").
+      the settings file takes the rest (docs/admin/configuration.md,
+      at https://massimo.metaworx.ch/docs/).
       Updates come through the web UI's Update, which runs brew upgrade and
       brew services restart for you under brew services as yourself, or by
       hand: brew upgrade massimo-alpha does not restart a running service, brew
